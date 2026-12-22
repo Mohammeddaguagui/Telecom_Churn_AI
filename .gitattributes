@@ -1,0 +1,4 @@
+# Conserver les supports à l'identique lors d'un clonage sous Windows.
+*.pdf binary
+*.pptx binary
+*.png binary

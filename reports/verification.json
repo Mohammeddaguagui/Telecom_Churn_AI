@@ -1,0 +1,488 @@
+{
+  "model_version": "gru-4a6bc299e2a3",
+  "parameters": 1457,
+  "splits": {
+    "train": {
+      "clients": 3500,
+      "departures": 629
+    },
+    "validation": {
+      "clients": 750,
+      "departures": 128
+    },
+    "test": {
+      "clients": 750,
+      "departures": 149
+    }
+  },
+  "metrics": {
+    "customers": 750,
+    "departures": 149,
+    "stayed": 601,
+    "prevalence": 0.19866666666666666,
+    "pr_auc_ap": 0.3946690894437279,
+    "roc_auc": 0.7182324760745514,
+    "top_count": 75,
+    "top_departures": 35,
+    "top_cutoff": 0.4687983989715576,
+    "ties_at_cutoff": 1,
+    "recall_at_10": 0.2348993288590604,
+    "precision_at_10": 0.4666666666666667,
+    "threshold": 0.19167320430278778,
+    "confusion": {
+      "tp": 99,
+      "fp": 202,
+      "tn": 399,
+      "fn": 50
+    },
+    "model_version": "gru-4a6bc299e2a3",
+    "scores_sha256": "cde74bafda1aada1e1b043286bb022663203a763808dfd9d70730b2dc363a49d"
+  },
+  "max_score_difference": 0.0,
+  "cases": {
+    "C02789": {
+      "split": "test",
+      "churn": 0,
+      "internet_gb": [
+        47.72,
+        35.09,
+        36.02,
+        33.26,
+        16.36,
+        15.94
+      ],
+      "nodes": [
+        "lookup",
+        "validate",
+        "predict",
+        "explain",
+        "eligibility",
+        "select_offer",
+        "journal"
+      ],
+      "score": 0.7322601675987244,
+      "base_value": 0.20659066672669724,
+      "factors": [
+        {
+          "feature": "complaints",
+          "contribution": 0.28663470150331705
+        },
+        {
+          "feature": "internet_gb",
+          "contribution": 0.0832612640087973
+        },
+        {
+          "feature": "monthly_fee_mad",
+          "contribution": 0.08003125981849735
+        },
+        {
+          "feature": "technical_incidents",
+          "contribution": 0.04252642954088515
+        },
+        {
+          "feature": "payment_delay_days",
+          "contribution": 0.03689558723272057
+        },
+        {
+          "feature": "call_minutes",
+          "contribution": 0.013360138917960285
+        },
+        {
+          "feature": "contract_type",
+          "contribution": -0.012382028351566987
+        },
+        {
+          "feature": "outstanding_mad",
+          "contribution": -0.008950985155934177
+        },
+        {
+          "feature": "recent_promotion",
+          "contribution": 0.008825409417113406
+        },
+        {
+          "feature": "tenure_months",
+          "contribution": -0.004532275856035994
+        }
+      ],
+      "evaluated_rules": [
+        {
+          "rule_id": "repeated_incidents",
+          "field": "technical_incidents",
+          "operator": ">=",
+          "value": 2,
+          "label": "Au moins deux incidents sur le dernier mois",
+          "offer_id": "technical_support",
+          "observed": 0.0,
+          "status": "failed"
+        },
+        {
+          "rule_id": "tenure_at_least_12",
+          "field": "tenure_months",
+          "operator": ">=",
+          "value": 12,
+          "label": "Au moins 12 mois d'ancienneté",
+          "offer_id": "discount",
+          "observed": 74.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "no_outstanding_mad",
+          "field": "outstanding_mad",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucun solde impayé à la clôture",
+          "offer_id": "discount",
+          "observed": 0.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "no_recent_promotion",
+          "field": "recent_promotion",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucune promotion sur les trois derniers mois",
+          "offer_id": "discount",
+          "observed": 0.0,
+          "status": "passed"
+        }
+      ],
+      "action": "recommend_offer",
+      "offer_id": "discount",
+      "justification": "Proposition de remise de 10 % pendant trois mois (74 mois d'ancienneté, sans impayé ni promotion récente). Facteur principal du score — Réclamations (+28,66 points).",
+      "policy_version": "retention-v1"
+    },
+    "C01650": {
+      "split": "test",
+      "churn": 1,
+      "internet_gb": [
+        84.17,
+        69.44,
+        68.88,
+        42.32,
+        36.95,
+        24.28
+      ],
+      "nodes": [
+        "lookup",
+        "validate",
+        "predict",
+        "explain",
+        "eligibility",
+        "select_offer",
+        "journal"
+      ],
+      "score": 0.9098579287528992,
+      "base_value": 0.20659066672669724,
+      "factors": [
+        {
+          "feature": "complaints",
+          "contribution": 0.18226985941601015
+        },
+        {
+          "feature": "outstanding_mad",
+          "contribution": 0.1512943024526976
+        },
+        {
+          "feature": "internet_gb",
+          "contribution": 0.09968515220953122
+        },
+        {
+          "feature": "monthly_fee_mad",
+          "contribution": 0.06440940002903517
+        },
+        {
+          "feature": "technical_incidents",
+          "contribution": 0.06260779690910567
+        },
+        {
+          "feature": "payment_delay_days",
+          "contribution": 0.052107189663729514
+        },
+        {
+          "feature": "contract_type",
+          "contribution": 0.043301425354002276
+        },
+        {
+          "feature": "recent_promotion",
+          "contribution": 0.022100510406744434
+        },
+        {
+          "feature": "call_minutes",
+          "contribution": 0.014969936697525554
+        },
+        {
+          "feature": "tenure_months",
+          "contribution": 0.010521689076995244
+        }
+      ],
+      "evaluated_rules": [
+        {
+          "rule_id": "repeated_incidents",
+          "field": "technical_incidents",
+          "operator": ">=",
+          "value": 2,
+          "label": "Au moins deux incidents sur le dernier mois",
+          "offer_id": "technical_support",
+          "observed": 2.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "tenure_at_least_12",
+          "field": "tenure_months",
+          "operator": ">=",
+          "value": 12,
+          "label": "Au moins 12 mois d'ancienneté",
+          "offer_id": "discount",
+          "observed": 29.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "no_outstanding_mad",
+          "field": "outstanding_mad",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucun solde impayé à la clôture",
+          "offer_id": "discount",
+          "observed": 86.8,
+          "status": "failed"
+        },
+        {
+          "rule_id": "no_recent_promotion",
+          "field": "recent_promotion",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucune promotion sur les trois derniers mois",
+          "offer_id": "discount",
+          "observed": 0.0,
+          "status": "passed"
+        }
+      ],
+      "action": "recommend_offer",
+      "offer_id": "technical_support",
+      "justification": "Proposition de diagnostic technique gratuit (2 incidents le dernier mois). Facteur principal du score — Réclamations (+18,23 points). Remise refusée pour impayé de 86,80 MAD.",
+      "policy_version": "retention-v1"
+    },
+    "C00207": {
+      "split": "test",
+      "churn": 1,
+      "internet_gb": [
+        7.45,
+        6.14,
+        5.76,
+        5.43,
+        4.61,
+        3.12
+      ],
+      "nodes": [
+        "lookup",
+        "validate",
+        "predict",
+        "explain",
+        "eligibility",
+        "review",
+        "journal"
+      ],
+      "score": 0.8302326798439026,
+      "base_value": 0.20659066672669724,
+      "factors": [
+        {
+          "feature": "complaints",
+          "contribution": 0.314631859570909
+        },
+        {
+          "feature": "internet_gb",
+          "contribution": 0.07731459786555206
+        },
+        {
+          "feature": "technical_incidents",
+          "contribution": 0.07152464889441035
+        },
+        {
+          "feature": "outstanding_mad",
+          "contribution": 0.07076620896441455
+        },
+        {
+          "feature": "payment_delay_days",
+          "contribution": 0.05677114801801508
+        },
+        {
+          "feature": "contract_type",
+          "contribution": 0.053473967550417
+        },
+        {
+          "feature": "monthly_fee_mad",
+          "contribution": -0.04034255097485584
+        },
+        {
+          "feature": "call_minutes",
+          "contribution": 0.028917896329403447
+        },
+        {
+          "feature": "tenure_months",
+          "contribution": -0.013847931371856248
+        },
+        {
+          "feature": "recent_promotion",
+          "contribution": 0.004432168270795955
+        }
+      ],
+      "evaluated_rules": [
+        {
+          "rule_id": "repeated_incidents",
+          "field": "technical_incidents",
+          "operator": ">=",
+          "value": 2,
+          "label": "Au moins deux incidents sur le dernier mois",
+          "offer_id": "technical_support",
+          "observed": 1.0,
+          "status": "failed"
+        },
+        {
+          "rule_id": "tenure_at_least_12",
+          "field": "tenure_months",
+          "operator": ">=",
+          "value": 12,
+          "label": "Au moins 12 mois d'ancienneté",
+          "offer_id": "discount",
+          "observed": 83.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "no_outstanding_mad",
+          "field": "outstanding_mad",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucun solde impayé à la clôture",
+          "offer_id": "discount",
+          "observed": 41.78,
+          "status": "failed"
+        },
+        {
+          "rule_id": "no_recent_promotion",
+          "field": "recent_promotion",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucune promotion sur les trois derniers mois",
+          "offer_id": "discount",
+          "observed": 0.0,
+          "status": "passed"
+        }
+      ],
+      "action": "human_review",
+      "offer_id": null,
+      "justification": "Contrôle humain requis. Offres refusées pour incidents du dernier mois (1) sous le minimum de 2, impayé de 41,78 MAD.",
+      "policy_version": "retention-v1"
+    },
+    "C00008": {
+      "split": "test",
+      "churn": 1,
+      "internet_gb": [
+        18.29,
+        22.4,
+        24.2,
+        18.07,
+        21.21,
+        16.78
+      ],
+      "nodes": [
+        "lookup",
+        "validate",
+        "predict",
+        "explain",
+        "eligibility",
+        "low_risk",
+        "journal"
+      ],
+      "score": 0.06357145309448242,
+      "base_value": 0.20659066672669724,
+      "factors": [
+        {
+          "feature": "recent_promotion",
+          "contribution": -0.03910249360342277
+        },
+        {
+          "feature": "complaints",
+          "contribution": -0.028116225728808786
+        },
+        {
+          "feature": "contract_type",
+          "contribution": -0.019576042512653657
+        },
+        {
+          "feature": "technical_incidents",
+          "contribution": -0.016544696168693918
+        },
+        {
+          "feature": "internet_gb",
+          "contribution": -0.015047681221858511
+        },
+        {
+          "feature": "outstanding_mad",
+          "contribution": -0.01224945445483172
+        },
+        {
+          "feature": "call_minutes",
+          "contribution": -0.010297321811322036
+        },
+        {
+          "feature": "tenure_months",
+          "contribution": 0.007844614478926815
+        },
+        {
+          "feature": "payment_delay_days",
+          "contribution": -0.0065501941071488545
+        },
+        {
+          "feature": "monthly_fee_mad",
+          "contribution": -0.0033797333817346953
+        }
+      ],
+      "evaluated_rules": [
+        {
+          "rule_id": "repeated_incidents",
+          "field": "technical_incidents",
+          "operator": ">=",
+          "value": 2,
+          "label": "Au moins deux incidents sur le dernier mois",
+          "offer_id": "technical_support",
+          "observed": 0.0,
+          "status": "failed"
+        },
+        {
+          "rule_id": "tenure_at_least_12",
+          "field": "tenure_months",
+          "operator": ">=",
+          "value": 12,
+          "label": "Au moins 12 mois d'ancienneté",
+          "offer_id": "discount",
+          "observed": 9.0,
+          "status": "failed"
+        },
+        {
+          "rule_id": "no_outstanding_mad",
+          "field": "outstanding_mad",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucun solde impayé à la clôture",
+          "offer_id": "discount",
+          "observed": 0.0,
+          "status": "passed"
+        },
+        {
+          "rule_id": "no_recent_promotion",
+          "field": "recent_promotion",
+          "operator": "==",
+          "value": 0,
+          "label": "Aucune promotion sur les trois derniers mois",
+          "offer_id": "discount",
+          "observed": 1.0,
+          "status": "failed"
+        }
+      ],
+      "action": "monitor",
+      "offer_id": null,
+      "justification": "Score 6,36% inférieur au seuil 19,17%. Suivi sans offre.",
+      "policy_version": "retention-v1"
+    }
+  }
+}

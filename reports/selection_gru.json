@@ -1,0 +1,27 @@
+{
+  "architecture": {
+    "input_size": 12,
+    "hidden_size": 16,
+    "months": 6
+  },
+  "epoch": 11,
+  "validation_ap": 0.4511685253819451,
+  "threshold": 0.19167320430278778,
+  "validation_f1": 0.42325582699881414,
+  "model_version": "gru-4a6bc299e2a3",
+  "training": {
+    "seed": 42,
+    "hidden_sizes": [
+      16,
+      32
+    ],
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.003
+  },
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "optimizer": "Adam",
+  "loss": "BCEWithLogitsLoss",
+  "reload_max_difference": 0.0
+}

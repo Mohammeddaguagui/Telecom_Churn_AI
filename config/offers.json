@@ -1,0 +1,21 @@
+{
+  "version": "retention-v1",
+  "offers": [
+    {
+      "offer_id": "technical_support",
+      "label": "Diagnostic technique gratuit",
+      "rules": [
+        {"rule_id": "repeated_incidents", "field": "technical_incidents", "operator": ">=", "value": 2, "label": "Au moins deux incidents sur le dernier mois"}
+      ]
+    },
+    {
+      "offer_id": "discount",
+      "label": "Remise de 10 % pendant trois mois",
+      "rules": [
+        {"rule_id": "tenure_at_least_12", "field": "tenure_months", "operator": ">=", "value": 12, "label": "Au moins 12 mois d'ancienneté"},
+        {"rule_id": "no_outstanding_mad", "field": "outstanding_mad", "operator": "==", "value": 0, "label": "Aucun solde impayé à la clôture"},
+        {"rule_id": "no_recent_promotion", "field": "recent_promotion", "operator": "==", "value": 0, "label": "Aucune promotion sur les trois derniers mois"}
+      ]
+    }
+  ]
+}

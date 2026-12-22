@@ -1,0 +1,2 @@
+# Serveur uniquement, dans .venv-phoenix (Python 3.13 x64)
+arize-phoenix==23.2.0

@@ -1,0 +1,23 @@
+{
+  "customers": 750,
+  "departures": 149,
+  "stayed": 601,
+  "prevalence": 0.19866666666666666,
+  "pr_auc_ap": 0.3946690894437279,
+  "roc_auc": 0.7182324760745514,
+  "top_count": 75,
+  "top_departures": 35,
+  "top_cutoff": 0.4687983989715576,
+  "ties_at_cutoff": 1,
+  "recall_at_10": 0.2348993288590604,
+  "precision_at_10": 0.4666666666666667,
+  "threshold": 0.19167320430278778,
+  "confusion": {
+    "tp": 99,
+    "fp": 202,
+    "tn": 399,
+    "fn": 50
+  },
+  "model_version": "gru-4a6bc299e2a3",
+  "scores_sha256": "cde74bafda1aada1e1b043286bb022663203a763808dfd9d70730b2dc363a49d"
+}
