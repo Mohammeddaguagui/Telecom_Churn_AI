@@ -1,2 +1,3 @@
-# Serveur uniquement, dans .venv-phoenix (Python 3.13 x64)
+# Serveur Arize Phoenix facultatif, dans .venv-phoenix avec Python 3.13 x64.
+# Lancer les commandes d'évaluation depuis .venv, comme indiqué dans le README.
 arize-phoenix==23.2.0

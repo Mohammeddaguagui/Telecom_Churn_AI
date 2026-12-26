@@ -1,15 +1,27 @@
+# Environnement principal Windows x64 avec Python 3.13
+# Données, préparation et graphiques
 numpy==2.5.5
 pandas==3.1.2
 matplotlib==3.11.2
 seaborn==0.13.2
 scikit-learn==1.10.0
+
+# GRU sur processeur et explications individuelles
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
 shap==0.54.1
-pytest==9.2.0
+
+# Stockage PostgreSQL et orchestration de l'agent
 psycopg[binary]==3.3.10
 python-dotenv==1.2.4
 pgembed==0.2.0
 langgraph==1.3.3
+
+# Interface web
 streamlit==1.68.0
 plotly==7.2.0
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0+cpu
+
+# Tests unitaires et tests d'intégration
+pytest==9.2.0
+
+# Le serveur Phoenix a son propre environnement et son fichier requirements-phoenix.txt.

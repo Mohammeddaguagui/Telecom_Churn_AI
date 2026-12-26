@@ -1,5 +1,31 @@
 # Journal d'avancement
 
+## 26 décembre 2026 — Installation, lancement et vérification du dépôt
+
+Le [README](../README.md) sépare la première installation de la relance de Streamlit. Il regroupe les quatre dossiers de démonstration, les commandes de test et les étapes de la comparaison Phoenix. Le [guide de reproduction](reproduction.md) détaille les sorties de chaque module, le mode PostgreSQL externe et les solutions aux erreurs de démarrage. Les commentaires de `.env.example`, `requirements.txt` et `requirements-phoenix.txt` précisent le rôle de chaque environnement. Les valeurs de configuration et les versions des dépendances restent identiques.
+
+Commandes de contrôle sur le poste déjà préparé, depuis la racine du dépôt.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv-phoenix\Scripts\python.exe -m pip check
+.\lancer_application.bat --check
+.\.venv\Scripts\python.exe -m pytest -q -W error --tb=short
+.\.venv\Scripts\python.exe -m scripts.verify_delivery
+.\.venv\Scripts\python.exe -m src.models.predict --customer-id C01650
+.\.venv\Scripts\python.exe -m src.explainability.explain --customer-id C01650
+.\.venv\Scripts\python.exe -m scripts.evaluate_agent verify
+.\.venv\Scripts\python.exe -m scripts.check_release
+```
+
+- Les deux environnements passent `pip check`. Les installations simulées avec `--dry-run --no-index` ont confirmé que les paquets demandés sont déjà installés.
+- Les 103 tests ont réussi en 48,45 s. Le contrôle de livraison a retrouvé les 750 scores avec un écart maximal nul et les quatre décisions en aperçu. C01650 reçoit un score de 90,99 %.
+- Playwright a chargé les quatre graphiques du tableau de bord. PostgreSQL contient 5 000 clients, 30 000 relevés et neuf décisions sur ce poste. Le nombre de décisions dépend de l’utilisation locale.
+- Phoenix a relu les 24 résultats, les 96 notes, les 285 segments de trace des expériences et les 14 de la démonstration.
+- Le contrôle Git a recensé 126 fichiers candidats et quatre captures intégrées. Les liens locaux et les ancres du README, du guide de reproduction et du protocole Phoenix ont été vérifiés.
+
+La reconstruction complète dans un clone vierge reste documentée au 22 décembre. Cette révision de la documentation utilise les poids et les expériences existants. Elle ne relance ni l’entraînement ni la création d’expériences. Prochaine vérification après publication, comparer le commit de la branche distante `main` à la révision locale.
+
 ## 22 décembre 2026 — Création du dépôt public
 
 Le [dépôt GitHub du projet](https://github.com/Mohammeddaguagui/Telecom_Churn_AI)
